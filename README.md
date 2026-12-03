@@ -39,6 +39,22 @@ The Game scene is the same for every level: `LevelLoader` builds the chosen leve
 - **Camera shake** on death, Rusher crash and falling floor; **hit stop** (0.06 s) on death.
 - Pause → **EFFECTS: ON/OFF** turns all effects off (for weak phones and the before/after video). FPS is shown top-left.
 
+## Release (ads, languages, build)
+- **Ads** (`Assets/Scripts/Ads.cs`, Google Mobile Ads, **test mode only** — Google's test IDs
+  `ca-app-pub-3940256099942544/...`): banner in the main menu only, interstitial between levels
+  (at most once every 3 minutes), rewarded ad on the death panel: **+1 LIFE (AD)** brings the hero back
+  to the level start (orbs, score and time stay, 2 s safe) — only inside the reward callback, once per try.
+- **Consent:** Google UMP asks before any ad is loaded (EEA/UK). Privacy policy (Settings → PRIVACY POLICY):
+  https://bl00dtearz.github.io/light_in_the_dark/ (branch `gh-pages`).
+- **Object pools** (`UnityEngine.Pool.ObjectPool`): all particle effects (`Juice` + `PooledFx`) and Watcher bolts
+  are reused instead of Instantiate/Destroy.
+- **Languages:** English, Русский, Қазақша (Unity Localization, table `Assets/Localization/Tables/UI`).
+  Settings → LANGUAGE switches it; the choice is remembered. Font `LiberationSans Kazakh SDF` has the Kazakh letters
+  ӘәҒғҚқҢңӨөҰұҮүҺһІі.
+- **Build:** Android, IL2CPP, ARM64, min API 25, target API 36, version 1.1 (code 3), signed AAB for the store + APK.
+  The keystore is kept outside the project and is never committed (`*.keystore`, `*.jks` are in `.gitignore`).
+- **Store page draft:** `Docs/Store` (texts in 3 languages, icon 512, feature graphic 1024×500, screenshots).
+
 ## Sounds and music
 All sounds and both music loops were synthesized by code for this project (own work, made with the help of an AI agent; no third-party audio). License: same as the project.
 
