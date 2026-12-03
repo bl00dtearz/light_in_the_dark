@@ -46,8 +46,10 @@ public class ExitDoor : MonoBehaviour
         }
     }
 
+    // Between levels: an interstitial ad (if 3 minutes passed since the last one), then the next level
     void LoadNextScene()
     {
+        Ads.Instance.ShowInterstitial();
         LevelLoader.Instance.LoadNextLevel();
     }
 }

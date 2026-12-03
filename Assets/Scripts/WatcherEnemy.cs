@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 // Watcher: a floating eye that does not move. When it sees the hero it opens,
 // aims a red line at him (wind-up), shoots one light bolt and rests (cooldown).
@@ -27,12 +28,14 @@ public class WatcherEnemy : MonoBehaviour
     float timer;
     Collider2D hero;
     Animator animator;
+    ObjectPool<Projectile> bolts;      // bolts are used again instead of Instantiate/Destroy
 
     // Find the hero once and start asleep
     void Start()
     {
         hero = GameObject.FindWithTag("Player").GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
+        bolts = new ObjectPool<Projectile>(CreateBolt, null, bolt => bolt.gameObject.SetActive(false));
         SetState(State.Sleep);
     }
 
@@ -76,9 +79,16 @@ public class WatcherEnemy : MonoBehaviour
     void Shoot()
     {
         Vector2 direction = ((Vector2)hero.bounds.center - (Vector2)eye.position).normalized;
-        Projectile bolt = Instantiate(projectilePrefab, eye.position, Quaternion.identity);
-        bolt.Launch(direction, stats.boltSpeed, stats.boltLifetime);
+        bolts.Get().Launch(eye.position, direction, stats.boltSpeed, stats.boltLifetime);
         SetState(State.Shoot);
+    }
+
+    // Only when the pool is empty: make one more bolt
+    Projectile CreateBolt()
+    {
+        Projectile bolt = Instantiate(projectilePrefab);
+        bolt.pool = bolts;
+        return bolt;
     }
 
     // Change the state, reset the timer, show the line only while aiming, tell the Animator, play the sound

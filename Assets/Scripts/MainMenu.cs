@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -17,6 +18,9 @@ public class MainMenu : MonoBehaviour
     public Button[] levelButtons;
     public TMP_Text[] levelLabels;
 
+    // Public privacy policy page (GitHub Pages), opened from Settings
+    public string privacyUrl = "https://bl00dtearz.github.io/light_in_the_dark/";
+
     void Start()
     {
         settingsPanel.SetActive(false);
@@ -32,10 +36,12 @@ public class MainMenu : MonoBehaviour
             bool unlocked = SaveManager.Instance.IsUnlocked(number);
             float best = SaveManager.Instance.BestTime(number);
 
+            string title = Loc.Get("level") + " " + number + "\n<size=60%>";
+
             levelButtons[i].interactable = unlocked;
-            if (!unlocked) levelLabels[i].text = "LEVEL " + number + "\n<size=60%>LOCKED</size>";
-            else if (best > 0f) levelLabels[i].text = "LEVEL " + number + "\n<size=60%>BEST " + GameSession.FormatTime(best) + "</size>";
-            else levelLabels[i].text = "LEVEL " + number + "\n<size=60%>NEW</size>";
+            if (!unlocked) levelLabels[i].text = title + Loc.Get("locked") + "</size>";
+            else if (best > 0f) levelLabels[i].text = title + Loc.Get("best") + " " + GameSession.FormatTime(best) + "</size>";
+            else levelLabels[i].text = title + Loc.Get("new") + "</size>";
         }
         levelsPanel.SetActive(true);
     }
@@ -65,6 +71,21 @@ public class MainMenu : MonoBehaviour
     {
         settingsPanel.SetActive(false);
         SaveManager.Instance.Save();
+    }
+
+    // Language button in Settings: English -> Русский -> Қазақша -> English...
+    // Every text with a Localize String Event changes at once; the choice is remembered (Player Prefs).
+    public void NextLanguage()
+    {
+        var locales = LocalizationSettings.AvailableLocales.Locales;
+        int next = (locales.IndexOf(LocalizationSettings.SelectedLocale) + 1) % locales.Count;
+        LocalizationSettings.SelectedLocale = locales[next];
+    }
+
+    // Privacy policy button in Settings
+    public void OpenPrivacyPolicy()
+    {
+        Application.OpenURL(privacyUrl);
     }
 
     // Quit button (works in a build; in the Editor it only prints a message)

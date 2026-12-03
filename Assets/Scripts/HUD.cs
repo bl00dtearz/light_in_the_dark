@@ -11,13 +11,23 @@ public class HUD : MonoBehaviour
     public Sprite heartFull;
     public Sprite heartEmpty;
 
+    // Words in the current language, read once
+    string levelWord, orbsWord, scoreWord;
+
+    void Start()
+    {
+        levelWord = Loc.Get("level") + " " + (GameSession.levelIndex + 1);
+        orbsWord = Loc.Get("orbs");
+        scoreWord = Loc.Get("score");
+    }
+
     // Copy the values from the GameManager every frame
     void Update()
     {
         GameManager gm = GameManager.Instance;
         int collected = gm.totalOrbs - gm.orbsLeft;
-        scoreText.text = LevelLoader.Instance.Current.levelName.ToUpper() + "   ORBS " + collected + "/" + gm.totalOrbs
-                       + "   SCORE " + gm.score + "   " + GameSession.FormatTime(Time.timeSinceLevelLoad);
+        scoreText.text = levelWord + "   " + orbsWord + " " + collected + "/" + gm.totalOrbs
+                       + "   " + scoreWord + " " + gm.score + "   " + GameSession.FormatTime(Time.timeSinceLevelLoad);
         heartImage.sprite = gm.isDead ? heartEmpty : heartFull;
     }
 }

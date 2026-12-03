@@ -135,3 +135,7 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Android signing keys: never in the repo (the keystore lives outside the project)
+*.keystore
+*.jks

@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: df54211113f5f654eb545468b38382e0
+  m_Entries:
+  - m_Id: 1666420736
+    m_Key: title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946688
+    m_Key: subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946689
+    m_Key: play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946690
+    m_Key: settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946691
+    m_Key: quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946692
+    m_Key: levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946693
+    m_Key: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946694
+    m_Key: music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946695
+    m_Key: sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946696
+    m_Key: reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946697
+    m_Key: language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946698
+    m_Key: privacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946699
+    m_Key: reset_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946700
+    m_Key: reset_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946701
+    m_Key: delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946702
+    m_Key: cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946703
+    m_Key: menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946704
+    m_Key: jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946705
+    m_Key: paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946706
+    m_Key: resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946707
+    m_Key: restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946708
+    m_Key: you_died
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946709
+    m_Key: revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946710
+    m_Key: level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946711
+    m_Key: locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946712
+    m_Key: new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946713
+    m_Key: best
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946714
+    m_Key: orbs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946715
+    m_Key: score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946716
+    m_Key: effects_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1720946717
+    m_Key: effects_off
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3410593891668197401
+  references:
+    version: 2
+    RefIds:
+    - rid: 3410593891668197401
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796308737855

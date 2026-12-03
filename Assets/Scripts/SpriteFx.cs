@@ -32,6 +32,14 @@ public class SpriteFx : MonoBehaviour
         if (Juice.On) StartCoroutine(DissolveRoutine());
     }
 
+    // Extra life: stop the dissolve and show the sprite again
+    public void Restore()
+    {
+        StopAllCoroutines();
+        Set(FlashId, 0f);
+        Set(DissolveId, 0f);
+    }
+
     IEnumerator FlashRoutine()
     {
         Set(FlashId, 1f);                                    // pure white

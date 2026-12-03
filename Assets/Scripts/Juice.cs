@@ -1,7 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.Pool;
 
 // Game feel in one place: particle bursts, camera shake, hit stop and the EFFECTS on/off switch.
 // Other scripts call Juice.Instance.Spawn / Shake / Freeze, like they call AudioManager.PlaySfx.
@@ -14,8 +15,11 @@ public class Juice : MonoBehaviour
 
     // Main Camera is a child of CameraRig: CameraFollow moves the rig, the shake moves only the camera
     public Transform cameraTransform;
-    public Volume postVolume;
+    public UnityEngine.Rendering.Volume postVolume;
     public TMP_Text switchLabel;
+
+    // One pool per effect prefab: a finished burst is hidden and used again (no Instantiate/Destroy, no garbage)
+    readonly Dictionary<ParticleSystem, ObjectPool<ParticleSystem>> pools = new Dictionary<ParticleSystem, ObjectPool<ParticleSystem>>();
 
     Vector3 cameraHome;
     Coroutine shakeRoutine;
@@ -28,10 +32,29 @@ public class Juice : MonoBehaviour
         ShowState();
     }
 
-    // A one-shot particle effect. Looping is off and Stop Action is Destroy, so it removes itself.
-    public void Spawn(ParticleSystem fx, Vector3 position)
+    // A one-shot particle effect from the pool. When it finishes, PooledFx puts it back.
+    public void Spawn(ParticleSystem prefab, Vector3 position)
     {
-        if (On) Instantiate(fx, position, Quaternion.identity);
+        if (!On) return;
+        if (!pools.TryGetValue(prefab, out ObjectPool<ParticleSystem> pool))
+        {
+            pool = new ObjectPool<ParticleSystem>(() => Create(prefab), null, fx => fx.gameObject.SetActive(false));
+            pools[prefab] = pool;
+        }
+        ParticleSystem fx = pool.Get();
+        fx.transform.position = position;
+        fx.gameObject.SetActive(true);     // Play On Awake starts the burst
+    }
+
+    // Only when the pool is empty: a new copy that calls back (Stop Action = Callback) instead of destroying itself
+    ParticleSystem Create(ParticleSystem prefab)
+    {
+        ParticleSystem fx = Instantiate(prefab, transform);
+        ParticleSystem.MainModule main = fx.main;
+        main.stopAction = ParticleSystemStopAction.Callback;
+        fx.gameObject.AddComponent<PooledFx>().pool = pools[prefab];
+        fx.gameObject.SetActive(false);    // Spawn moves it first, then turns it on
+        return fx;
     }
 
     // Shake the camera for a short time; the shake gets weaker towards the end
@@ -86,6 +109,6 @@ public class Juice : MonoBehaviour
     void ShowState()
     {
         postVolume.enabled = On;
-        switchLabel.text = On ? "EFFECTS: ON" : "EFFECTS: OFF";
+        switchLabel.text = Loc.Get(On ? "effects_on" : "effects_off");
     }
 }

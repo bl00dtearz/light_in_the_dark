@@ -55,6 +55,9 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
+        // Blink while the extra life keeps the hero safe
+        spriteRenderer.enabled = Time.time > GameManager.Instance.safeUntil || (int)(Time.time * 10f) % 2 == 0;
+
         // Is there ground under the feet?
         grounded = Physics2D.OverlapCircle(groundCheck.position, groundRadius, groundLayer);
         if (grounded && !wasGrounded) Juice.Instance.Spawn(landFx, groundCheck.position);
@@ -78,5 +81,15 @@ public class PlayerMovement : MonoBehaviour
         // Tell the Animator what the hero is doing
         animator.SetFloat("Speed", Mathf.Abs(moveX));
         animator.SetBool("Grounded", grounded);
+    }
+
+    // Extra life (rewarded ad): undo the dead look and put the hero at the level start
+    public void Revive(Vector2 position)
+    {
+        transform.position = position;
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = true;
+        animator.speed = 1f;
+        spriteRenderer.color = Color.white;
     }
 }
