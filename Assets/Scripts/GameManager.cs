@@ -27,6 +27,13 @@ public class GameManager : MonoBehaviour
     public float deathShake = 0.2f;
     public float hitStopTime = 0.06f;
 
+    // Death panel: "+1 LIFE (AD)" (rewarded ad) or RESTART. One extra life per try.
+    public GameObject deathPanel;
+    public PlayerMovement player;
+    public float safeTime = 2f;     // after the extra life nothing can kill the hero for 2 s (he blinks)
+    public float safeUntil;
+    bool revived;
+
     // Register this object as the singleton before any Start() runs
     void Awake()
     {
@@ -47,10 +54,10 @@ public class GameManager : MonoBehaviour
         orbsLeft--;
     }
 
-    // One life: the first death ends the run and restarts the level after a short delay
+    // One life: the first death ends the run. After a short delay: the death panel or a restart.
     public void Die()
     {
-        if (isDead) return;
+        if (isDead || Time.time < safeUntil) return;
         isDead = true;
         AudioManager.Instance.PlaySfx(deathSound);
         Juice.Instance.Spawn(deathFx, hero.transform.position);
@@ -58,12 +65,36 @@ public class GameManager : MonoBehaviour
         Juice.Instance.Freeze(hitStopTime);
         hero.Flash();
         hero.Dissolve();
-        // Invoke calls RestartLevel once, restartDelay seconds from now
-        Invoke(nameof(RestartLevel), rules.restartDelay);
+        // Invoke calls AfterDeath once, restartDelay seconds from now
+        Invoke(nameof(AfterDeath), rules.restartDelay);
     }
 
-    // Reload the current scene: everything, including the score, starts again
-    void RestartLevel()
+    // The extra life is already used or no ad is loaded (no internet): restart as before
+    void AfterDeath()
+    {
+        if (revived || !Ads.Instance.RewardedReady) RestartLevel();
+        else deathPanel.SetActive(true);
+    }
+
+    // "+1 LIFE (AD)" button: the hero comes back only in the reward callback (ad watched to the end)
+    public void WatchAdForLife()
+    {
+        Ads.Instance.ShowRewarded(Revive);
+    }
+
+    // Back to the level start; collected orbs, score and time stay
+    void Revive()
+    {
+        revived = true;
+        isDead = false;
+        safeUntil = Time.time + safeTime;
+        deathPanel.SetActive(false);
+        player.Revive(LevelLoader.Instance.Current.playerStart);
+        hero.Restore();
+    }
+
+    // RESTART button, or no extra life: reload the current scene, everything starts again
+    public void RestartLevel()
     {
         AudioManager.Instance.PlaySfx(loseSound);
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
