@@ -45,6 +45,9 @@ public class Ads : MonoBehaviour
     {
         MobileAds.RaiseAdEventsOnUnityMainThread = true;   // ad callbacks run on the Unity thread
 
+        // The Editor has no real consent server: start ads right away to see Google's placeholder ads
+        if (Application.isEditor) { MobileAds.Initialize(status => StartAds()); return; }
+
         ConsentRequestParameters request = new ConsentRequestParameters();
         if (consentTestDeviceId != "")
         {
